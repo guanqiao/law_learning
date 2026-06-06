@@ -1,0 +1,66 @@
+Superpowers Skills - Global Installation
+=========================================
+Installation Path: ~/.superpowers/skills/
+Source: https://github.com/obra/superpowers
+Installed: Manual global install
+Version: main branch (snapshot)
+
+Total Skills: 14
+
+=== Skill List ===
+
+1. brainstorming
+   - Socratic design refinement before coding
+   - Use: Starting a new feature or exploring solutions
+
+2. writing-plans
+   - Detailed implementation plans
+   - Use: Planning complex multi-file changes
+
+3. executing-plans
+   - Batch execution with checkpoints
+   - Use: Implementing a pre-written plan step by step
+
+4. subagent-driven-development
+   - Fast iteration with two-stage review
+   - Use: Executing implementation plans with independent tasks
+
+5. test-driven-development
+   - RED-GREEN-REFACTOR cycle
+   - Use: Writing new functionality with tests first
+
+6. systematic-debugging
+   - 4-phase root cause process
+   - Use: Tracking down bugs methodically
+
+7. verification-before-completion
+   - Final validation checklist
+   - Use: Ensuring changes actually work before marking done
+
+8. requesting-code-review
+   - Pre-review checklist
+   - Use: Preparing code for peer review
+
+9. receiving-code-review
+   - Responding to feedback systematically
+   - Use: Addressing review comments
+
+10. finishing-a-development-branch
+    - Merge/PR decision workflow
+    - Use: Wrapping up a feature branch
+
+11. dispatching-parallel-agents
+    - Concurrent subagent workflows
+    - Use: Splitting large tasks across multiple agents
+
+12. using-git-worktrees
+    - Parallel development branches
+    - Use: Working on multiple features simultaneously
+
+13. writing-skills
+    - Skill authoring guide
+    - Use: Creating your own custom skills
+
+14. using-superpowers
+    - Introduction to the skills system
+    - Use: Learning how the superpowers framework works
