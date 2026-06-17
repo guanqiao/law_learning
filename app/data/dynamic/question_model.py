@@ -16,6 +16,15 @@ class QuestionOption:
     label: str
     text: str
 
+    def to_dict(self) -> Dict[str, str]:
+        """转换为字典"""
+        return {"label": self.label, "text": self.text}
+
+    @classmethod
+    def from_dict(cls, data: Dict[str, str]) -> 'QuestionOption':
+        """从字典创建选项对象"""
+        return cls(label=data.get("label", ""), text=data.get("text", ""))
+
 
 @dataclass
 class Question:
@@ -65,7 +74,7 @@ class Question:
                 ))
             elif isinstance(opt, str):
                 label = opt[0] if opt else ""
-                text = opt[2:] if len(opt) > 2 else opt[1:] if len(opt) > 1 else ""
+                text = (opt[2:] if len(opt) > 2 else opt[1:] if len(opt) > 1 else "").strip()
                 options.append(QuestionOption(label=label, text=text))
 
         return cls(

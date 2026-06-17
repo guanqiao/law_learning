@@ -36,6 +36,8 @@ class MemoryPage(BasePage):
         # 加载初始数据
         self._on_category_change()
 
+        self._content_built = True
+
     def _build_category_radios(self, parent):
         """构建分类单选按钮"""
         for w in parent.winfo_children():

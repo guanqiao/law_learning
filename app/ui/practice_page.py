@@ -183,31 +183,35 @@ class PracticePage(BasePage):
         if total == 0:
             return
 
-        progress_canvas = tk.Canvas(self.progress_frame, height=40, bg=COLORS["bg_content"])
-        progress_canvas.pack(fill="x")
+        top_bar = tk.Frame(self.progress_frame, bg=COLORS["bg_content"])
+        top_bar.pack(fill="x", pady=(0, 8))
 
-        bar_height = 20
-        bar_y = 10
-        bar_width = progress_canvas.winfo_width() - 40 if progress_canvas.winfo_width() > 40 else 600
-
-        progress_canvas.create_rectangle(20, bar_y, bar_width + 20, bar_y + bar_height,
-                                        fill=COLORS["light"], outline="")
+        progress_bg = tk.Frame(top_bar, bg=COLORS["light"], height=8)
+        progress_bg.pack(side="left", fill="x", expand=True, padx=(20, 10))
 
         if total > 0:
-            progress = (self.current_index / total) * bar_width
-            progress_canvas.create_rectangle(20, bar_y, 20 + progress, bar_y + bar_height,
-                                            fill=COLORS["primary"], outline="")
+            progress_width = (self.current_index / total) * 100
+            progress_fill = tk.Frame(progress_bg, bg=COLORS["primary"], height=8)
+            progress_fill.pack(side="left", fill="y")
+            progress_fill.config(width=int(progress_bg.winfo_screenwidth() * (progress_width / 100)))
 
-        progress_canvas.create_text(bar_width + 40, bar_y + bar_height / 2,
-                                   text=f"{self.current_index + 1}/{total}",
-                                   font=FONT_BODY, fill=COLORS["text_main"])
+        progress_label = tk.Label(top_bar, text=f"{self.current_index + 1}/{total}",
+                                  font=FONT_BODY, fg=COLORS["text_main"], bg=COLORS["bg_content"])
+        progress_label.pack(side="right", padx=(0, 20))
 
         button_frame = tk.Frame(self.progress_frame, bg=COLORS["bg_content"])
-        button_frame.pack(fill="x", pady=(5, 0))
+        button_frame.pack(fill="x")
 
         page_size = 10
         start_page = (self.current_index // page_size) * page_size
         end_page = min(start_page + page_size, total)
+
+        if start_page > 0:
+            prev_btn = tk.Button(button_frame, text="<<", font=FONT_SMALL,
+                                bg=COLORS["light"], fg=COLORS["text_main"],
+                                relief="flat", cursor="hand2",
+                                command=lambda: self._navigate_pages(-1))
+            prev_btn.pack(side="left", padx=(20, 5))
 
         for i in range(start_page, end_page):
             btn_text = str(i + 1)
@@ -220,19 +224,12 @@ class PracticePage(BasePage):
                            command=lambda idx=i: self._jump_to_question(idx))
             btn.pack(side="left", padx=2)
 
-        if start_page > 0:
-            prev_btn = tk.Button(button_frame, text="<<", font=FONT_SMALL,
-                                bg=COLORS["light"], fg=COLORS["text_main"],
-                                relief="flat", cursor="hand2",
-                                command=lambda: self._navigate_pages(-1))
-            prev_btn.pack(side="left", padx=5)
-
         if end_page < total:
             next_btn = tk.Button(button_frame, text=">>", font=FONT_SMALL,
                                 bg=COLORS["light"], fg=COLORS["text_main"],
                                 relief="flat", cursor="hand2",
                                 command=lambda: self._navigate_pages(1))
-            next_btn.pack(side="right", padx=5)
+            next_btn.pack(side="right", padx=(5, 20))
 
     def _navigate_pages(self, direction):
         """翻页导航"""
@@ -280,7 +277,6 @@ class PracticePage(BasePage):
         if chapter:
             info_text += f" | 章节: {chapter}"
         info_text += f" | 题型: {q_type}"
-        info_text += f" | 进度: {self.current_index + 1}/{len(self.current_questions)}"
 
         tk.Label(info_frame, text=info_text, font=FONT_SMALL,
                 fg=COLORS["text_secondary"], bg=COLORS["light"]).pack(side="left", padx=10, pady=8)
@@ -296,9 +292,6 @@ class PracticePage(BasePage):
                            relief="flat", cursor="hand2", padx=10, pady=4,
                            command=lambda: self._toggle_favorite())
         fav_btn.pack(side="right", padx=10, pady=5)
-
-        tk.Label(self.question_container, text=f"第 {self.current_index + 1} 题",
-                font=FONT_HEADING, fg=COLORS["primary"], bg=COLORS["bg_content"]).pack(anchor="w", pady=(5, 10))
 
         q_text = q.get("question", "")
         tk.Label(self.question_container, text=q_text, font=FONT_BODY,

@@ -21,6 +21,9 @@ from .data_sources import (
     DataSourceManager
 )
 from .config_manager import ConfigManager, get_default_config_path, create_default_config
+from .version_manager import VersionInfo, UpdateRecord, VersionManager, compare_versions
+from .cache_manager import CacheEntry, CacheManager, QuestionCacheManager, get_cache_key_for_source
+from .data_validator import ValidationError, DataValidator, DataCleaner
 
 __all__ = [
     "Question",
@@ -36,6 +39,17 @@ __all__ = [
     "ConfigManager",
     "get_default_config_path",
     "create_default_config",
+    "VersionInfo",
+    "UpdateRecord",
+    "VersionManager",
+    "compare_versions",
+    "CacheEntry",
+    "CacheManager",
+    "QuestionCacheManager",
+    "get_cache_key_for_source",
+    "ValidationError",
+    "DataValidator",
+    "DataCleaner",
     "generate_id",
     "get_current_timestamp"
 ]

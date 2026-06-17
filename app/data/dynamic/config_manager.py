@@ -67,8 +67,8 @@ class ConfigManager:
                 with open(self.config_file, 'r', encoding='utf-8') as f:
                     return json.load(f)
             except Exception:
-                return self.DEFAULT_CONFIG.copy()
-        return self.DEFAULT_CONFIG.copy()
+                return copy.deepcopy(self.DEFAULT_CONFIG)
+        return copy.deepcopy(self.DEFAULT_CONFIG)
 
     def _save_config(self) -> bool:
         """保存配置文件"""

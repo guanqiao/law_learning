@@ -12,23 +12,6 @@ from .base_page import BasePage
 from .theme import COLORS, FONT_TITLE, FONT_HEADING, FONT_BODY, FONT_SMALL
 
 
-SUBJECTS = [
-    "民法",
-    "刑法",
-    "行政法",
-    "商法",
-    "经济法",
-    "刑事诉讼法",
-    "民事诉讼法",
-    "理论法",
-    "国际法",
-    "知识产权法",
-    "环境资源法",
-    "劳动与社会保障法",
-    "司法制度"
-]
-
-
 class NotesPage(BasePage):
     """知识点笔记页面"""
 
@@ -113,7 +96,8 @@ class NotesPage(BasePage):
         list_frame = tk.Frame(left, bg=COLORS["bg_nav"])
         list_frame.pack(fill="both", expand=True, padx=6, pady=6)
 
-        for subject in SUBJECTS:
+        subjects = self.data_manager.get_knowledge_point_subjects() if self.data_manager else []
+        for subject in subjects:
             btn = tk.Button(list_frame, text=subject, font=FONT_BODY,
                             bg=COLORS["bg_nav"], fg=COLORS["text_main"],
                             activebackground=COLORS["primary_light"],
@@ -224,9 +208,11 @@ class NotesPage(BasePage):
     def _refresh_by_keyword(self):
         keyword = self.search_keyword
 
+        available_subjects = list(self.subject_buttons.keys())
+
         if keyword:
             matched = self.data_manager.search_knowledge_points(keyword) if self.data_manager else []
-            subjects_with_match = sorted({kp["subject"] for kp in matched if kp.get("subject") in SUBJECTS})
+            subjects_with_match = sorted({kp["subject"] for kp in matched if kp.get("subject") in available_subjects})
             for subject, btn in self.subject_buttons.items():
                 if subject in subjects_with_match:
                     btn.config(fg=COLORS["primary"])
@@ -234,16 +220,16 @@ class NotesPage(BasePage):
                     btn.config(fg=COLORS["text_muted"])
             if self.current_subject not in subjects_with_match and subjects_with_match:
                 self._select_subject(subjects_with_match[0], load_first_kp=True)
-            elif not self.current_subject:
-                self._select_subject(SUBJECTS[0], load_first_kp=True)
+            elif not self.current_subject and available_subjects:
+                self._select_subject(available_subjects[0], load_first_kp=True)
             else:
                 self._refresh_kp_list()
             self.set_status(f"关键词 '{keyword}' 匹配到 {len(matched)} 个知识点")
         else:
             for subject, btn in self.subject_buttons.items():
                 btn.config(fg=COLORS["text_main"])
-            if not self.current_subject:
-                self._select_subject(SUBJECTS[0], load_first_kp=True)
+            if not self.current_subject and available_subjects:
+                self._select_subject(available_subjects[0], load_first_kp=True)
             else:
                 self._refresh_kp_list()
             self.set_status("已显示全部知识点")

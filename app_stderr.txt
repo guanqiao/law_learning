@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "D:\AI_Projects\trae_projects\law_learning\run_app_debug.py", line 9, in <module>
+    exec(open('main.py', encoding='utf-8').read())
+  File "<string>", line 23, in <module>
+  File "D:\AI_Projects\trae_projects\law_learning\app\core\__init__.py", line 3, in <module>
+    from .data_manager import DataManager
+  File "D:\AI_Projects\trae_projects\law_learning\app\core\data_manager.py", line 178
+    for kp in self._static_knowledge
+                                    ^
+SyntaxError: expected ':'
