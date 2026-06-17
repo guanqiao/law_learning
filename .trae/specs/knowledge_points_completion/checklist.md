@@ -1,0 +1,15 @@
+- [x] Checkpoint 1: 商法科目知识点数量≥8，每个知识点包含title、content、key_points、related_law四个字段
+- [x] Checkpoint 2: 经济法科目知识点数量≥8，每个知识点包含title、content、key_points、related_law四个字段
+- [x] Checkpoint 3: 刑事诉讼法科目知识点数量≥8，知识点名称与题目中的knowledge_point字段一致
+- [x] Checkpoint 4: 民事诉讼法科目知识点数量≥8，知识点名称与题目中的knowledge_point字段一致
+- [x] Checkpoint 5: 国际法科目知识点数量≥8，每个知识点包含title、content、key_points、related_law四个字段
+- [x] Checkpoint 6: 知识产权法科目知识点数量≥8，每个知识点包含title、content、key_points、related_law四个字段
+- [x] Checkpoint 7: 环境资源法科目知识点数量≥8，每个知识点包含title、content、key_points、related_law四个字段
+- [x] Checkpoint 8: 劳动与社会保障法科目知识点数量≥8，每个知识点包含title、content、key_points、related_law四个字段
+- [x] Checkpoint 9: 司法制度科目知识点数量≥8，每个知识点包含title、content、key_points、related_law四个字段
+- [x] Checkpoint 10: KNOWLEDGE_POINTS字典中包含所有13个科目名称（民法、刑法、行政法、商法、经济法、刑事诉讼法、民事诉讼法、理论法、国际法、知识产权法、环境资源法、劳动与社会保障法、司法制度）
+- [x] Checkpoint 11: 科目名称与SUBJECTS列表完全一致
+- [x] Checkpoint 12: 每个科目知识点名称集合包含该科目题目中的所有knowledge_point值
+- [x] Checkpoint 13: 所有知识点名称与题目中的knowledge_point字段匹配率≥90%
+- [x] Checkpoint 14: 知识点内容准确，符合最新法律法规和司法解释
+- [x] Checkpoint 15: 知识点语言专业规范，适合法考学习

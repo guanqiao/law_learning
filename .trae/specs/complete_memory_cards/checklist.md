@@ -1,0 +1,6 @@
+- [x] Checkpoint 1: 理论法背诵卡片数量从9张增加到11张
+- [x] Checkpoint 2: 新增"司法制度与法律职业"背诵卡片，内容完整准确
+- [x] Checkpoint 3: 新增"习近平法治思想核心要义"背诵卡片，内容完整准确
+- [x] Checkpoint 4: 所有新增卡片格式与现有卡片一致（front、back、category、tags）
+- [x] Checkpoint 5: 总卡片数从72张增加到74张
+- [x] Checkpoint 6: 运行测试套件无回归问题

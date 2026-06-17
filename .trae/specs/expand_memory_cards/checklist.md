@@ -1,0 +1,14 @@
+- [x] Checkpoint 1: 商法卡片数量 = 10
+- [x] Checkpoint 2: 经济法卡片数量 = 8
+- [x] Checkpoint 3: 知识产权法卡片数量 = 8
+- [x] Checkpoint 4: 劳动与社会保障法卡片数量 = 8
+- [x] Checkpoint 5: 环境资源法卡片数量 = 8
+- [x] Checkpoint 6: 司法制度卡片数量 = 8
+- [x] Checkpoint 7: 国际法卡片数量 = 8
+- [x] Checkpoint 8: 删除旧科目卡片（三国法、商经法）
+- [x] Checkpoint 9: 理论法卡片数量调整为9张
+- [x] Checkpoint 10: 总卡片数 = 112
+- [x] Checkpoint 11: 科目数量 = 13
+- [x] Checkpoint 12: 每科卡片数与知识点数一致
+- [x] Checkpoint 13: 所有卡片格式符合规范
+- [x] Checkpoint 14: 运行测试套件无回归问题

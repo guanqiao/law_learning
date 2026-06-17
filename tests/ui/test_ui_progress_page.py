@@ -1,0 +1,379 @@
+"""
+ProgressPage进度管理页面测试
+============================
+测试总体统计卡渲染
+测试各科目进度条渲染
+测试数据刷新功能
+"""
+
+import pytest
+import sys
+from unittest.mock import MagicMock, patch
+
+
+class MockTkWidget:
+    """模拟tkinter组件"""
+    def __init__(self, parent=None, **kwargs):
+        self.parent = parent
+        self.kwargs = kwargs
+        self.children = []
+        self._pack_info = {}
+        self._grid_info = {}
+        
+    def pack(self, **kwargs):
+        self._pack_info = kwargs
+        
+    def pack_forget(self):
+        self._pack_info = {}
+        
+    def grid(self, **kwargs):
+        self._grid_info = kwargs
+        
+    def destroy(self):
+        self.children = []
+        
+    def config(self, **kwargs):
+        for key, value in kwargs.items():
+            setattr(self, key, value)
+        
+    def configure(self, **kwargs):
+        self.config(**kwargs)
+        
+    def winfo_children(self):
+        return self.children
+        
+    def winfo_ismapped(self):
+        return bool(self._pack_info)
+        
+    def winfo_width(self):
+        return 800
+        
+    def winfo_height(self):
+        return 600
+        
+    def update_idletasks(self):
+        pass
+        
+    def update(self):
+        pass
+        
+    def pack_propagate(self, value):
+        pass
+        
+    def bind(self, event, callback):
+        pass
+        
+    def bind_all(self, event, callback):
+        pass
+        
+    def yview_moveto(self, frac):
+        pass
+        
+    def create_window(self, pos, window=None, **kwargs):
+        return 1
+        
+    def itemconfig(self, item, **kwargs):
+        pass
+        
+    def bbox(self, tag):
+        return (0, 0, 800, 600)
+        
+    def grid_columnconfigure(self, index, **kwargs):
+        pass
+        
+    def __getitem__(self, key):
+        return self.kwargs.get(key, "")
+        
+    def __setitem__(self, key, value):
+        self.kwargs[key] = value
+
+
+class MockTk(MockTkWidget):
+    """模拟tkinter.Tk根窗口"""
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self.tk = MagicMock()
+
+
+class MockLabel(MockTkWidget):
+    """模拟tkinter.Label"""
+    def __init__(self, parent=None, **kwargs):
+        super().__init__(parent, **kwargs)
+        self._text = kwargs.get("text", "")
+        
+    @property
+    def text(self):
+        return self._text
+        
+    @text.setter
+    def text(self, value):
+        self._text = value
+        
+    def __getitem__(self, key):
+        if key == 'text':
+            return self._text
+        return self.kwargs.get(key, "")
+
+
+class MockButton(MockTkWidget):
+    """模拟tkinter.Button"""
+    def __init__(self, parent=None, **kwargs):
+        super().__init__(parent, **kwargs)
+        self._command = kwargs.get("command", None)
+        self._width = kwargs.get("width", "")
+        
+    def config(self, **kwargs):
+        super().config(**kwargs)
+        if 'width' in kwargs:
+            self._width = kwargs['width']
+        
+    def __getitem__(self, key):
+        if key == 'width':
+            return self._width
+        return self.kwargs.get(key, "")
+        
+    def invoke(self):
+        if self._command:
+            self._command()
+
+
+class MockFrame(MockTkWidget):
+    """模拟tkinter.Frame"""
+    pass
+
+
+class MockCanvas(MockTkWidget):
+    """模拟tkinter.Canvas"""
+    def yview(self, *args):
+        pass
+
+
+class MockScrollbar(MockTkWidget):
+    """模拟tkinter.Scrollbar"""
+    def set(self, *args):
+        pass
+
+
+class MockProgressbar(MockTkWidget):
+    """模拟ttk.Progressbar"""
+    pass
+
+
+class MockEntry(MockTkWidget):
+    """模拟tkinter.Entry"""
+    def __init__(self, parent=None, **kwargs):
+        super().__init__(parent, **kwargs)
+        self._value = ""
+        
+    def get(self):
+        return self._value
+        
+    def delete(self, start, end):
+        if end == "end":
+            self._value = self._value[:start]
+        
+    def insert(self, index, text):
+        if index == "end":
+            self._value += text
+
+
+class MockRadiobutton(MockTkWidget):
+    """模拟tkinter.Radiobutton"""
+    def __init__(self, parent=None, **kwargs):
+        super().__init__(parent, **kwargs)
+        self._variable = kwargs.get("variable", None)
+        self._value = kwargs.get("value", "")
+        self._command = kwargs.get("command", None)
+        
+    def invoke(self):
+        if self._variable:
+            self._variable.set(self._value)
+        if self._command:
+            self._command()
+
+
+class MockStringVar:
+    """模拟tkinter.StringVar"""
+    def __init__(self, value=""):
+        self._value = value
+        
+    def get(self):
+        return self._value
+        
+    def set(self, value):
+        self._value = value
+
+
+@pytest.fixture(autouse=True, scope="function")
+def mock_tkinter_before_import():
+    """在导入app.ui之前mock tkinter"""
+    with patch.dict(sys.modules, {
+        'tkinter': MagicMock(),
+        'tkinter.ttk': MagicMock(),
+    }):
+        tk_mock = MagicMock()
+        tk_mock.Tk = MockTk
+        tk_mock.Frame = MockFrame
+        tk_mock.Label = MockLabel
+        tk_mock.Button = MockButton
+        tk_mock.Entry = MockEntry
+        tk_mock.Radiobutton = MockRadiobutton
+        tk_mock.StringVar = MockStringVar
+        tk_mock.Canvas = MockCanvas
+        tk_mock.Scrollbar = MockScrollbar
+        tk_mock.LabelFrame = MockFrame
+        tk_mock.messagebox = MagicMock()
+        
+        ttk_mock = MagicMock()
+        ttk_mock.Progressbar = MockProgressbar
+        sys.modules['tkinter.ttk'] = ttk_mock
+        
+        sys.modules['tkinter'] = tk_mock
+        
+        yield
+        
+        modules_to_remove = [
+            'app.ui', 'app.ui.progress_page', 'app.ui.base_page', 'app.ui.theme',
+            'app.ui.main_frame', 'app.ui.practice_page', 'app.ui.wrong_page',
+            'app.ui.memory_page', 'app.ui.notes_page', 'app.ui.exam_page',
+            'app.ui.analysis_page', 'app.ui.recommendation_page',
+            'app.ui.learning_plan_page', 'app.ui.learning_report_page'
+        ]
+        for mod in modules_to_remove:
+            if mod in sys.modules:
+                del sys.modules[mod]
+
+
+class TestProgressPage:
+    """ProgressPage进度管理页面测试"""
+
+    def test_init(self):
+        """测试初始化"""
+        from app.ui.progress_page import ProgressPage
+        
+        root = MockTk()
+        dm = MagicMock()
+        pm = MagicMock()
+        app_state = MagicMock()
+        callback = MagicMock()
+        
+        page = ProgressPage(root, dm, pm, app_state, callback)
+        
+        assert page.parent == root
+        assert page.data_manager == dm
+        assert page.progress_manager == pm
+
+    def test_build(self):
+        """测试页面构建"""
+        from app.ui.progress_page import ProgressPage
+        
+        root = MockTk()
+        dm = MagicMock()
+        pm = MagicMock()
+        app_state = MagicMock()
+        callback = MagicMock()
+        
+        pm.get_overall_progress.return_value = {
+            "total_completed": 100,
+            "total_correct": 80,
+            "accuracy": 80.0
+        }
+        pm.get_wrong_count.return_value = 10
+        pm.get_favorite_count.return_value = 5
+        pm.get_note_count.return_value = 3
+        dm.get_subjects.return_value = []
+        
+        page = ProgressPage(root, dm, pm, app_state, callback)
+        page.build()
+        
+        assert page.overall_labels is not None
+        assert len(page.overall_labels) == 6
+
+    def test_update_overall_stats(self):
+        """测试更新总体统计数据"""
+        from app.ui.progress_page import ProgressPage
+        
+        root = MockTk()
+        dm = MagicMock()
+        pm = MagicMock()
+        app_state = MagicMock()
+        callback = MagicMock()
+        
+        pm.get_overall_progress.return_value = {
+            "total_completed": 100,
+            "total_correct": 80,
+            "accuracy": 80.0
+        }
+        pm.get_wrong_count.return_value = 10
+        pm.get_favorite_count.return_value = 5
+        pm.get_note_count.return_value = 3
+        dm.get_subjects.return_value = []
+        
+        page = ProgressPage(root, dm, pm, app_state, callback)
+        page.build()
+        
+        assert page.overall_labels["total_completed"]._text == "100"
+        assert page.overall_labels["total_correct"]._text == "80"
+        assert page.overall_labels["accuracy"]._text == "80.0%"
+        assert page.overall_labels["wrong_count"]._text == "10"
+        assert page.overall_labels["favorite_count"]._text == "5"
+        assert page.overall_labels["note_count"]._text == "3"
+
+    def test_update_subject_progress(self):
+        """测试更新科目进度"""
+        from app.ui.progress_page import ProgressPage
+        
+        root = MockTk()
+        dm = MagicMock()
+        pm = MagicMock()
+        app_state = MagicMock()
+        callback = MagicMock()
+        
+        pm.get_overall_progress.return_value = {
+            "total_completed": 0,
+            "total_correct": 0,
+            "accuracy": 0.0
+        }
+        pm.get_wrong_count.return_value = 0
+        pm.get_favorite_count.return_value = 0
+        pm.get_note_count.return_value = 0
+        dm.get_subjects.return_value = ["民法", "刑法"]
+        dm.get_questions.return_value = [{"id": 1}] * 50
+        pm.get_subject_progress.return_value = {
+            "completed": 20,
+            "correct": 15,
+            "accuracy": 75.0
+        }
+        pm.get_wrong_count_by_subject.return_value = 5
+        
+        page = ProgressPage(root, dm, pm, app_state, callback)
+        page.build()
+        
+        assert len(page.subject_widgets) == 2
+
+    def test_refresh(self):
+        """测试刷新数据"""
+        from app.ui.progress_page import ProgressPage
+        
+        root = MockTk()
+        dm = MagicMock()
+        pm = MagicMock()
+        app_state = MagicMock()
+        callback = MagicMock()
+        
+        pm.get_overall_progress.return_value = {
+            "total_completed": 100,
+            "total_correct": 80,
+            "accuracy": 80.0
+        }
+        pm.get_wrong_count.return_value = 10
+        pm.get_favorite_count.return_value = 5
+        pm.get_note_count.return_value = 3
+        dm.get_subjects.return_value = []
+        
+        page = ProgressPage(root, dm, pm, app_state, callback)
+        page.build()
+        
+        page.refresh()
+        
+        pm.get_overall_progress.assert_called()
