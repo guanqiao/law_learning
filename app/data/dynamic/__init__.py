@@ -1,0 +1,41 @@
+# -*- coding: utf-8 -*-
+"""
+动态题库模块
+=====================
+提供动态获取法考题库的核心功能
+- 标准题目数据模型
+- 数据格式适配器
+- 数据源抽象接口
+- 题库更新机制
+"""
+
+from .question_model import Question, QuestionOption, generate_id, get_current_timestamp
+from .format_adapter import QuestionFormatAdapter
+from .data_sources import (
+    DataSource,
+    LocalJSONDataSource,
+    LocalCSVDataSource,
+    SubjectModuleDataSource,
+    RemoteAPIDataSource,
+    MainQuestionsDataSource,
+    DataSourceManager
+)
+from .config_manager import ConfigManager, get_default_config_path, create_default_config
+
+__all__ = [
+    "Question",
+    "QuestionOption",
+    "QuestionFormatAdapter",
+    "DataSource",
+    "LocalJSONDataSource",
+    "LocalCSVDataSource",
+    "SubjectModuleDataSource",
+    "RemoteAPIDataSource",
+    "MainQuestionsDataSource",
+    "DataSourceManager",
+    "ConfigManager",
+    "get_default_config_path",
+    "create_default_config",
+    "generate_id",
+    "get_current_timestamp"
+]
