@@ -1,8 +1,8 @@
-- [ ] Checkpoint 1: notes_page.py 中已删除硬编码的 SUBJECTS 列表
-- [ ] Checkpoint 2: _build_left_panel 方法从 data_manager 动态获取科目列表
-- [ ] Checkpoint 3: 选择科目后知识点列表正确显示该科目下的知识点
-- [ ] Checkpoint 4: 选择知识点后右侧详情栏显示标题、内容、要点和关联法条
-- [ ] Checkpoint 5: 搜索功能正常工作，匹配科目高亮显示
-- [ ] Checkpoint 6: 笔记保存功能正常
-- [ ] Checkpoint 7: 页面状态提示正确更新
-- [ ] Checkpoint 8: 所有测试用例通过（如有）
+- [x] Checkpoint 1: notes_page.py 中已删除硬编码的 SUBJECTS 列表
+- [x] Checkpoint 2: _build_left_panel 方法从 data_manager 动态获取科目列表
+- [x] Checkpoint 3: 选择科目后知识点列表正确显示该科目下的知识点
+- [x] Checkpoint 4: 选择知识点后右侧详情栏显示标题、内容、要点和关联法条
+- [x] Checkpoint 5: 搜索功能正常工作，匹配科目高亮显示
+- [x] Checkpoint 6: 笔记保存功能正常
+- [x] Checkpoint 7: 页面状态提示正确更新
+- [x] Checkpoint 8: 所有测试用例通过（304个测试）

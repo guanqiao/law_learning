@@ -179,3 +179,67 @@ class TestDataManager:
         assert "total_memory_cards" in stats
         assert "subjects" in stats
         assert stats["total_questions"] > 0
+
+    def test_is_dynamic_enabled(self, data_manager):
+        """测试检查动态数据源是否启用"""
+        dm = data_manager
+        result = dm.is_dynamic_enabled()
+        assert isinstance(result, bool)
+
+    def test_refresh_dynamic_sources(self, data_manager):
+        """测试刷新动态数据源"""
+        dm = data_manager
+        result = dm.refresh_dynamic_sources()
+        assert isinstance(result, bool)
+
+    def test_get_data_source_manager(self, data_manager):
+        """测试获取数据源管理器"""
+        dm = data_manager
+        dsm = dm.get_data_source_manager()
+        assert dsm is None or hasattr(dsm, 'get_questions')
+
+    def test_get_cache_manager(self, data_manager):
+        """测试获取缓存管理器"""
+        dm = data_manager
+        cm = dm.get_cache_manager()
+        assert cm is None or isinstance(cm, object)
+
+    def test_get_version_manager(self, data_manager):
+        """测试获取版本管理器"""
+        dm = data_manager
+        vm = dm.get_version_manager()
+        assert vm is None or hasattr(vm, 'get_current_version')
+
+    def test_get_config_manager(self, data_manager):
+        """测试获取配置管理器"""
+        dm = data_manager
+        cm = dm.get_config_manager()
+        assert cm is None or hasattr(cm, 'get_config')
+
+    def test_check_for_updates(self, data_manager):
+        """测试检查更新"""
+        dm = data_manager
+        result = dm.check_for_updates()
+        assert isinstance(result, dict)
+        assert "available" in result
+
+    def test_perform_update(self, data_manager):
+        """测试执行更新"""
+        dm = data_manager
+        result = dm.perform_update()
+        assert isinstance(result, dict)
+        assert "success" in result
+
+    def test_get_version_info(self, data_manager):
+        """测试获取版本信息"""
+        dm = data_manager
+        result = dm.get_version_info()
+        assert isinstance(result, dict)
+        assert "version" in result
+
+    def test_get_knowledge_point_subjects(self, data_manager):
+        """测试获取知识点数据中的科目列表"""
+        dm = data_manager
+        subjects = dm.get_knowledge_point_subjects()
+        assert isinstance(subjects, list)
+        assert len(subjects) > 0

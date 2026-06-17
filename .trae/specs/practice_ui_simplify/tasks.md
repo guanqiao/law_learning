@@ -1,6 +1,6 @@
 # 题库练习页面GUI简化 - 实现计划
 
-## [/] Task 1: 移除题目信息栏中的进度信息
+## [x] Task 1: 移除题目信息栏中的进度信息
 - **Priority**: P0
 - **Depends On**: None
 - **Description**: 
@@ -11,7 +11,7 @@
   - `human-judgment` TR-1.1: 信息栏不再显示进度信息
   - `human-judgment` TR-1.2: 信息栏只显示科目、章节、题型
 
-## [ ] Task 2: 移除题目标题中的序号重复显示
+## [x] Task 2: 移除题目标题中的序号重复显示
 - **Priority**: P0
 - **Depends On**: Task 1
 - **Description**: 
@@ -22,7 +22,7 @@
   - `human-judgment` TR-2.1: 题目内容上方不再显示"第 X 题"
   - `human-judgment` TR-2.2: 进度信息在进度导航区域清晰可见
 
-## [ ] Task 3: 简化进度导航区域
+## [x] Task 3: 简化进度导航区域
 - **Priority**: P1
 - **Depends On**: Task 1, Task 2
 - **Description**: 
@@ -33,7 +33,7 @@
   - `human-judgment` TR-3.1: 进度导航区域布局紧凑
   - `human-judgment` TR-3.2: 页码按钮清晰可点击
 
-## [ ] Task 4: 验证功能完整性
+## [/] Task 4: 验证功能完整性
 - **Priority**: P0
 - **Depends On**: Task 1, Task 2, Task 3
 - **Description**: 

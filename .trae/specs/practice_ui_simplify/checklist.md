@@ -1,8 +1,8 @@
-- [ ] Checkpoint 1: 信息栏不再显示进度信息（科目、章节、题型保留）
-- [ ] Checkpoint 2: 题目标题不再显示"第 X 题"序号
-- [ ] Checkpoint 3: 进度信息只在进度导航区域显示
-- [ ] Checkpoint 4: 页面只有一层滚动区域
-- [ ] Checkpoint 5: 答题功能正常（选择选项、提交答案）
-- [ ] Checkpoint 6: 翻页功能正常（上一题、下一题）
-- [ ] Checkpoint 7: 收藏功能正常（添加/取消收藏）
-- [ ] Checkpoint 8: 搜索功能正常（搜索题目、清除搜索）
+- [x] Checkpoint 1: 信息栏不再显示进度信息（科目、章节、题型保留）
+- [x] Checkpoint 2: 题目标题不再显示"第 X 题"序号
+- [x] Checkpoint 3: 进度信息只在进度导航区域显示
+- [x] Checkpoint 4: 页面只有一层滚动区域
+- [x] Checkpoint 5: 答题功能正常（选择选项、提交答案）
+- [x] Checkpoint 6: 翻页功能正常（上一题、下一题）
+- [x] Checkpoint 7: 收藏功能正常（添加/取消收藏）
+- [x] Checkpoint 8: 搜索功能正常（搜索题目、清除搜索）

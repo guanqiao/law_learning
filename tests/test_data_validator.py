@@ -320,7 +320,7 @@ class TestDataCleaner:
 
     def test_filter_valid_questions(self):
         """测试筛选有效题目"""
-        valid_q = Question(id=1, subject="民法", type="单选", question="有效题目内容足够长", options=[QuestionOption(label="A", text="A"), QuestionOption(label="B", text="B")], answer="A", explanation="有效解析内容", difficulty=3)
+        valid_q = Question(id=1, subject="民法", type="单选", question="有效题目内容足够长以满足验证要求", options=[QuestionOption(label="A", text="选项A内容"), QuestionOption(label="B", text="选项B内容")], answer="A", explanation="这是一个详细的解析说明，确保内容长度超过10个字符。", difficulty=3)
         invalid_q = Question(id=0, subject="", type="", question="", options=[], answer="", explanation="", difficulty=0)
         questions = [valid_q, invalid_q]
         valid, invalid = DataCleaner.filter_valid_questions(questions)
@@ -329,8 +329,8 @@ class TestDataCleaner:
 
     def test_clean_and_validate(self):
         """测试清理并验证题目列表"""
-        q1 = Question(id=1, subject="民法", type="单选", question="有效题目内容足够长", options=[QuestionOption(label="A", text="A"), QuestionOption(label="B", text="B")], answer="A", explanation="有效解析内容", difficulty=3)
-        q2 = Question(id=1, subject="民法", type="单选", question="有效题目内容足够长", options=[QuestionOption(label="A", text="A"), QuestionOption(label="B", text="B")], answer="A", explanation="有效解析内容", difficulty=3)
+        q1 = Question(id=1, subject="民法", type="单选", question="有效题目内容足够长以满足验证要求", options=[QuestionOption(label="A", text="选项A内容"), QuestionOption(label="B", text="选项B内容")], answer="A", explanation="这是一个详细的解析说明，确保内容长度超过10个字符。", difficulty=3)
+        q2 = Question(id=1, subject="民法", type="单选", question="有效题目内容足够长以满足验证要求", options=[QuestionOption(label="A", text="选项A内容"), QuestionOption(label="B", text="选项B内容")], answer="A", explanation="这是一个详细的解析说明，确保内容长度超过10个字符。", difficulty=3)
         q3 = Question(id=2, subject="", type="", question="", options=[], answer="", explanation="", difficulty=0)
         questions = [q1, q2, q3]
         result = DataCleaner.clean_and_validate(questions)
